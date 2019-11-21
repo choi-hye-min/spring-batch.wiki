@@ -89,3 +89,49 @@
   - keys
   - aws는 이미되어잇음
 - 적절한 ziplist 설정하기
+
+## 데이터 분산 방법
+- consistent hashing
+ - scale out 되더라도 데이터의 이동량을 최소화하기 위해서 키의 hash의 값이 가장가까운 서버로 할당
+
+## sharding
+- 데이터를 어떻게 나누고 찾을것인가?
+- Range (1~5000) (5001~10000) ~
+  - 확장이 편하나 서버마다 데이터 보유의 편차가 심할수 있다
+  - 서버 데이터의 이동이 쉽지 않다
+- Indexed
+  - 해당 key가 어디에 저장되어야할 관리서버다 따로 존재
+
+## Cluster
+- hash 기반으로 slot 16384로 구분
+- slot = crc16(key) % 16384
+- Library의 의존성이 있음
+- slot 단위의 데이터관리
+
+단점
+- 메모리 사용령이 더 많음
+- migration 자체는 관리자가 시점을 결정해야함
+- library 구현이 필요함
+
+## Fail Over
+- coordinator
+  - zookeeper 이용 health checker
+  - 해당 기능을 이용하도록 개발이 필요하다
+- VIP/DNS
+  - 가상IP/DNS를 할당하여 어디로 갈지 알려준다
+- cluster
+
+## Monitoring
+- Redis Info
+  - RSS
+  - used memory
+  - connection 수 (single thread 이기 떄문에 잦은 connection 이슈일 가능성)
+  - 초당 처리 요청수
+- System
+  - cpu
+  - disk
+  - network rx/tx
+
+## CPU가 100%를 칠경우
+- 처리량이 매우 많다면 스펙업
+- monitor 명령어를 통해 특정 패턴을 파악하는 것이 필요
