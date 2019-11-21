@@ -65,4 +65,16 @@
 - 기능을 설정하는것과 안하는게 20% 정도 차이가 발생
 
 #### O(n) 조심
-- single thread
+- single thread (한번에 하나의 명령어만 실행)
+- 금지 명령어
+  - keys (모든 키 출력)
+    - sacn명령어로 대체 가능 cursor로 가져옴
+  - flushall, flushdb (데이터 사요나라~)
+  - delete collections (양이 적으면 문제가 없으나 많다면 그만큼 처리시간 소요)
+  - get all collections
+    - 작은 여러개의 collection으로 나누어서 관리 (관리 포인트 증가)
+- spring security 과거 버전에는 redis store 에서 list를 사용하여 부하가 발생했음 (현재 set으로 변경됨)
+
+
+#### replication
+- 
