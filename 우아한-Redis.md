@@ -56,3 +56,13 @@
 #### 메모리르 ㄹ줄이기 위한 설정
 - hash -> hashTable을 하나더 사용
 - sortedSet -> skiplist와 hashTable를 이용
+- set -> hashTable사용
+- 해당 자료구조들은 메모리를 많이 사용함
+- ziplist 사용
+
+#### Ziplist 사용
+- inMemory 특성상 적은 개수라면 선형탐색을 하더라도 빠르다 (선형으로 저장해버림)
+- 기능을 설정하는것과 안하는게 20% 정도 차이가 발생
+
+#### O(n) 조심
+- single thread
