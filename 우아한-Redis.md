@@ -1,3 +1,4 @@
+
 # 우아한 Redis
 
 ### 다루지 않는것
@@ -77,4 +78,14 @@
 
 
 #### replication
-- 
+- secondary 'slaveOf' -> fork -> dump -> replication 
+- replication for 가 발생하므로 메모리 부족이 발생할수 있다
+- 많은 replica 를 두고 있다면 네트웍 이슈나 사람의 작업우로 동시에 replication이 재시도 되도록 하면 문제가 발생할수 있음
+
+## 권장설정
+- max client 설정을 높게 설정 (50000)
+- rdb/aof설정 off
+- 특정 command disable
+  - keys
+  - aws는 이미되어잇음
+- 적절한 ziplist 설정하기
